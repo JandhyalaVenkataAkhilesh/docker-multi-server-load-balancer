@@ -1,0 +1,21 @@
+services:
+
+  node-server:
+    build: ./node-server
+
+  python-server:
+    build: ./python-server
+
+  java-server:
+    build: ./java-server/demo/demo
+
+  loadbalancer:
+    image: nginx:alpine
+    ports:
+      - "7070:80"
+    depends_on:
+      - node-server
+      - python-server
+      - java-server
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
